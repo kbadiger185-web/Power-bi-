@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Shopping Cart</title>
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --accent: #f59e0b;
+        --bg: #f8fafc;
+        --text: #0f172a;
+        --muted: #64748b;
+        --card: #ffffff;
+        --border: #e2e8f0;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #eff6ff 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+      }
+
+      .brand {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+      }
+
+      .dashboard-btn {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .dashboard-btn:hover { background: #d97706; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+        margin: 0 0 12px;
+      }
+
+      .hero p { color: var(--muted); line-height: 1.6; }
+
+      .hero-badge {
+        display: inline-block;
+        background: #dbeafe;
+        color: var(--primary-dark);
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .product-card, .cart-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 16px;
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 12px;
+      }
+
+      .product-title { font-weight: 700; margin: 4px 0; }
+      .product-desc { color: var(--muted); font-size: 0.95rem; }
+      .product-price { margin: 10px 0; font-weight: 700; color: var(--primary-dark); }
+      .btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 100%;
+        font-weight: 600;
+      }
+
+      .btn:hover { background: var(--primary-dark); }
+
+      .cart-card h3 { margin-top: 0; }
+      .cart-items { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cart-total {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; }
+        .products-grid { grid-template-columns: 1fr 1fr; }
+      }
+
+      @media (max-width: 600px) {
+        .products-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">ShopSphere</div>
+        <a class="dashboard-btn" href="https://app.powerbi.com/view?r=eyJrIjoiYzQzNDM3ZGItNDkzNy00YjBmLTk5ZDUtMjExZjdlZTkwZDFjIiwidCI6IjVmOTA5NjYwLWUxMDQtNDNkNC1hOGViLTA2YjNjNTkxYjBiMSJ9" target="_blank" rel="noopener noreferrer">Open Power BI Dashboard</a>
+      </div>
+
+      <section class="hero">
+        <div>
+          <span class="hero-badge">Trending today</span>
+          <h1>Shop smart, save more, and checkout faster.</h1>
+          <p>Browse featured products, add them to your cart, and enjoy a clean online shopping experience built with HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="cart-card">
+          <h3>Your cart</h3>
+          <div id="cartItems" class="cart-items">
+            <p style="color: var(--muted); margin: 0;">Your cart is empty.</p>
+          </div>
+          <div class="cart-total" id="cartTotal">Total: $0.00</div>
+        </div>
+      </section>
+
+      <section class="products-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Smart Watch" />
+          <div class="product-title">Smart Watch</div>
+          <div class="product-desc">Track fitness goals and stay connected.</div>
+          <div class="product-price">$89.99</div>
+          <button class="btn" onclick="addToCart('Smart Watch', 89.99)">Add to cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?auto=format&fit=crop&w=800&q=80" alt="Wireless Headphones" />
+          <div class="product-title">Wireless Headphones</div>
+          <div class="product-desc">Immersive sound with noise cancellation.</div>
+          <div class="product-price">$129.99</div>
+          <button class="btn" onclick="addToCart('Wireless Headphones', 129.99)">Add to cart</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" alt="Running Shoes" />
+          <div class="product-title">Running Shoes</div>
+          <div class="product-desc">Lightweight comfort for daily runs.</div>
+          <div class="product-price">$74.50</div>
+          <button class="btn" onclick="addToCart('Running Shoes', 74.5)">Add to cart</button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const cart = [];
+
+      function addToCart(name, price) {
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+        renderCart();
+      }
+
+      function renderCart() {
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+
+        if (cart.length === 0) {
+          cartItems.innerHTML = '<p style="color: var(--muted); margin: 0;">Your cart is empty.</p>';
+          cartTotal.textContent = 'Total: $0.00';
+          return;
+        }
+
+        cartItems.innerHTML = '';
+        let total = 0;
+
+        cart.forEach(item => {
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal;
+          const div = document.createElement('div');
+          div.className = 'cart-item';
+          div.innerHTML = `<span>${item.name} × ${item.quantity}</span><strong>$${itemTotal.toFixed(2)}</strong>`;
+          cartItems.appendChild(div);
+        });
+
+        cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+      }
+    </script>
+  </body>
+</html>
